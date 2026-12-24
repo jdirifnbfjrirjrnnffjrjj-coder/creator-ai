@@ -1,0 +1,297 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101522">
+<title>CREATOR AI | آکادمی سازندگان محتوا</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
+:root{--bg:#0b1020;--panel:#141d30;--panel2:#1b2740;--line:#293650;--text:#f4f6fc;--muted:#9aa8c2;--red:#ff4655;--blue:#69baff;--green:#42d6a0;--gold:#f2c477}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Vazirmatn,system-ui,sans-serif;font-size:14px}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.app{max-width:1100px;margin:auto;padding:16px 16px 100px}
+header{display:flex;align-items:center;justify-content:space-between;padding:12px 0 20px;border-bottom:1px solid var(--line);gap:10px}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{width:43px;height:43px;border-radius:14px;background:linear-gradient(135deg,#ff4655,#a51d43);display:grid;place-items:center;font-size:22px;font-weight:900}
+.brand h1{font-size:19px;margin:0;letter-spacing:1px}
+.brand small{color:var(--muted);font-size:10px}
+.pill{border:1px solid var(--line);border-radius:30px;padding:7px 12px;color:var(--green);font-size:11px}
+.hero{margin:20px 0;padding:24px;border:1px solid var(--line);border-radius:22px;background:radial-gradient(circle at 90% 0%,#29375c 0,transparent 45%),linear-gradient(130deg,#17223b,#11192b)}
+.eyebrow{color:var(--gold);font-size:11px;font-weight:700;letter-spacing:1px}
+.hero h2{font-size:clamp(23px,5vw,34px);line-height:1.6;margin:8px 0}
+.hero p{color:#c1cce0;line-height:2;margin:0;max-width:650px}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}
+.btn{border:0;border-radius:12px;padding:11px 16px;font-weight:700;background:var(--red);color:white}
+.btn.secondary{background:var(--panel2);border:1px solid var(--line);color:var(--text)}
+.btn.green{background:#176c55}
+.btn:disabled{opacity:.45}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:15px}
+.stat strong{display:block;font-size:23px;margin-bottom:3px}
+.stat span{color:var(--muted);font-size:11px}
+.tabs{display:flex;gap:7px;overflow-x:auto;padding:5px 0 14px;scrollbar-width:none}
+.tabs button{white-space:nowrap;border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:12px;padding:10px 14px}
+.tabs button.active{background:#293650;border-color:#58749e;color:white}
+.panel{display:none}
+.panel.active{display:block}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:17px;margin-bottom:13px}
+.card h3{margin:0 0 12px;font-size:17px}
+.muted{color:var(--muted);line-height:1.9}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.field{display:flex;flex-direction:column;gap:7px;margin-bottom:13px}
+.field label{font-size:12px;color:#c5d0e3;font-weight:600}
+input,select,textarea{width:100%;border:1px solid var(--line);background:#0d1526;color:var(--text);border-radius:11px;padding:12px;outline:none;min-width:0}
+input:focus,select:focus,textarea:focus{border-color:var(--blue)}
+textarea{min-height:110px;resize:vertical;line-height:1.9}
+.full{grid-column:1/-1}
+.progress{height:8px;background:#26334c;border-radius:20px;overflow:hidden;margin:12px 0}
+.progress div{height:100%;background:linear-gradient(90deg,var(--blue),var(--green));width:0;transition:.3s}
+.lesson{display:flex;gap:12px;align-items:flex-start}
+.lessonNo{min-width:34px;height:34px;border-radius:11px;background:#263753;display:grid;place-items:center;color:var(--blue);font-weight:800}
+.lesson h4{margin:0 0 5px}
+.lesson p{margin:0;color:var(--muted);line-height:1.8;font-size:12px}
+.lesson.done .lessonNo{background:#15523f;color:var(--green)}
+.tag{display:inline-block;font-size:10px;color:var(--gold);border:1px solid #665436;border-radius:20px;padding:4px 8px;margin-top:8px}
+.output{white-space:pre-wrap;line-height:2;background:#0b1425;border:1px solid var(--line);border-radius:12px;padding:14px;min-height:100px;overflow-wrap:anywhere}
+.notice{border-right:3px solid var(--gold);background:#302817;padding:12px;border-radius:8px;color:#f4d9a5;line-height:1.9;font-size:12px}
+.empty{text-align:center;padding:35px 10px;color:var(--muted)}
+footer{text-align:center;color:#63728d;font-size:10px;margin-top:30px}
+nav.bottom{position:fixed;bottom:0;left:0;right:0;background:#101827ee;border-top:1px solid var(--line);display:flex;justify-content:center;gap:5px;padding:9px 5px calc(9px + env(safe-area-inset-bottom));z-index:5;backdrop-filter:blur(15px)}
+nav.bottom button{border:0;background:transparent;color:var(--muted);font-size:10px;padding:7px 10px;border-radius:10px}
+nav.bottom button.active{background:#293650;color:white}
+.toast{position:fixed;bottom:85px;left:50%;transform:translateX(-50%);background:#1b735b;color:white;padding:11px 18px;border-radius:12px;display:none;z-index:10;max-width:90%;text-align:center}
+@media(max-width:600px){.app{padding:10px 12px 100px}.grid{grid-template-columns:1fr}.stats{gap:7px}.stat{padding:11px}.stat strong{font-size:19px}.hero{padding:19px}.brand h1{font-size:16px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+ <div class="brand"><div class="logo">C</div><div><h1>CREATOR AI</h1><small>YOUR CREATOR JOURNEY</small></div></div>
+ <span class="pill">● حالت آفلاین</span>
+</header>
+
+<section class="hero">
+ <div class="eyebrow">YOUR CREATOR EVOLUTION</div>
+ <h2>از ایده تا یک سازنده محتوای حرفه‌ای</h2>
+ <p>مهارت‌هایت را بشناس، مسیر یادگیری اختصاصی بساز و قدم‌به‌قدم کانال خودت را توسعه بده.</p>
+ <div class="actions">
+  <button class="btn" onclick="showTab('profile')">ساخت پروفایل من</button>
+  <button class="btn secondary" onclick="showTab('roadmap')">مشاهده نقشه راه</button>
+ </div>
+</section>
+
+<div class="stats">
+ <div class="stat"><strong id="statLessons">۰</strong><span>درس تکمیل‌شده</span></div>
+ <div class="stat"><strong id="statTotal">۰</strong><span>درس پیشنهادی</span></div>
+ <div class="stat"><strong id="statPercent">۰٪</strong><span>پیشرفت آموزشی</span></div>
+</div>
+
+<div class="tabs">
+ <button class="active" data-tab="home" onclick="showTab('home')">خانه</button>
+ <button data-tab="profile" onclick="showTab('profile')">پروفایل کانال</button>
+ <button data-tab="roadmap" onclick="showTab('roadmap')">نقشه راه</button>
+ <button data-tab="academy" onclick="showTab('academy')">آکادمی</button>
+ <button data-tab="studio" onclick="showTab('studio')">استودیو محتوا</button>
+ <button data-tab="settings" onclick="showTab('settings')">تنظیمات</button>
+</div>
+
+<section id="home" class="panel active">
+ <div class="card">
+  <h3>به آکادمی سازندگان محتوا خوش آمدی</h3>
+  <p class="muted" id="welcome">برای دریافت مسیر آموزشی اختصاصی، ابتدا پروفایل کانالت را تکمیل کن.</p>
+  <div class="progress"><div id="homeProgress"></div></div>
+  <button class="btn" onclick="showTab('profile')">تکمیل اطلاعات کانال</button>
+ </div>
+ <div class="card">
+  <h3>سه قدم شروع</h3>
+  <p class="muted">۱. مشخصات کانال را ثبت کن.</p>
+  <p class="muted">۲. نقشه راه اختصاصی بساز.</p>
+  <p class="muted">۳. درس اول را بخوان و تمرینش را انجام بده.</p>
+ </div>
+ <div class="notice">اطلاعات این نسخه روی همین مرورگر ذخیره می‌شود. برای حفظ آن، از بخش تنظیمات نسخه پشتیبان بگیر.</div>
+</section>
+
+<section id="profile" class="panel">
+ <div class="card">
+  <h3>پرسشنامه شناخت سازنده محتوا</h3>
+  <p class="muted">پاسخ‌ها را تا جای ممکن دقیق وارد کن. این اطلاعات برای انتخاب درس‌ها و ساخت مسیر آموزشی استفاده می‌شوند.</p>
+  <form id="profileForm">
+   <div class="grid">
+    <div class="field"><label>نام کانال یا نام دلخواه</label><input id="channel" placeholder="مثلاً دنیای مستند" required></div>
+    <div class="field"><label>موضوع اصلی کانال</label>
+     <select id="topic"><option value="آموزشی">آموزشی</option><option value="مستند و تاریخی">مستند و تاریخی</option><option value="خبری">خبری</option><option value="گیمینگ">گیمینگ</option><option value="انیمیشن">انیمیشن</option><option value="ولاگ">ولاگ</option><option value="بررسی محصول">بررسی محصول</option><option value="موسیقی">موسیقی</option><option value="پادکست">پادکست</option><option value="سرگرمی">سرگرمی</option><option value="سایر">سایر</option></select>
+    </div>
+    <div class="field"><label>زبان محتوای کانال</label><select id="language"><option>فارسی</option><option>انگلیسی</option><option>آلمانی</option><option>ترکی</option><option>عربی</option><option>چندزبانه</option><option>سایر</option></select></div>
+    <div class="field"><label>سطح تجربه</label><select id="level"><option value="مبتدی">مبتدی</option><option value="متوسط">متوسط</option><option value="پیشرفته">پیشرفته</option></select></div>
+    <div class="field"><label>هدف اصلی</label><select id="goal"><option>یادگیری و شروع کانال</option><option>رشد مخاطب</option><option>درآمدزایی</option><option>ساخت برند شخصی</option><option>تولید محتوای حرفه‌ای</option></select></div>
+    <div class="field"><label>نوع حضور در ویدئو</label><select id="face"><option>بدون نمایش چهره</option><option>با نمایش چهره</option><option>ترکیبی</option></select></div>
+    <div class="field"><label>روش صداگذاری</label><select id="voice"><option>صدای خودم</option><option>صدای هوش مصنوعی</option><option>بدون نریشن</option><option>هنوز تصمیم نگرفته‌ام</option></select></div>
+    <div class="field"><label>ابزار تدوین</label><select id="editing"><option>موبایل</option><option>کامپیوتر</option><option>هر دو</option><option>هنوز بلد نیستم</option></select></div>
+    <div class="field"><label>سطح تدوین</label><select id="editLevel"><option>تازه‌کار</option><option>متوسط</option><option>حرفه‌ای</option></select></div>
+    <div class="field"><label>بودجه ماهانه</label><select id="budget"><option>صفر</option><option>کم</option><option>متوسط</option><option>زیاد</option></select></div>
+    <div class="field"><label>زمان آزاد روزانه</label><select id="time"><option value="30">کمتر از یک ساعت</option><option value="90">۱ تا ۲ ساعت</option><option value="180">۲ تا ۴ ساعت</option><option value="300">بیشتر از ۴ ساعت</option></select></div>
+    <div class="field"><label>سطح طراحی و تامنیل</label><select id="design"><option>مبتدی</option><option>متوسط</option><option>پیشرفته</option></select></div>
+    <div class="field"><label>آشنایی با هوش مصنوعی</label><select id="ai"><option>هیچ</option><option>مبتدی</option><option>متوسط</option><option>پیشرفته</option></select></div>
+    <div class="field full"><label>چه مهارتی را بیشتر می‌خواهی یاد بگیری؟</label><textarea id="needs" placeholder="مثلاً سناریونویسی، تدوین، تحقیق، نریشن، رشد کانال..."></textarea></div>
+   </div>
+   <button class="btn" type="submit">ذخیره پروفایل و ساخت نقشه راه</button>
+  </form>
+ </div>
+</section>
+
+<section id="roadmap" class="panel">
+ <div class="card">
+  <h3>نقشه راه اختصاصی تو</h3>
+  <p class="muted" id="roadIntro">ابتدا پروفایل خود را تکمیل کن تا مسیر آموزشی ساخته شود.</p>
+  <div class="progress"><div id="roadProgress"></div></div>
+  <div id="roadList"><div class="empty">هنوز نقشه راهی ساخته نشده است.</div></div>
+ </div>
+</section>
+
+<section id="academy" class="panel">
+ <div class="card">
+  <h3>آکادمی CREATOR AI</h3>
+  <p class="muted">درس‌ها بر اساس نیازهای پروفایل و نقشه راه تو انتخاب می‌شوند.</p>
+  <div id="academyList"><div class="empty">ابتدا پروفایل خود را بساز.</div></div>
+ </div>
+ <div class="card" id="lessonDetail" style="display:none">
+  <h3 id="lessonTitle"></h3>
+  <p class="muted" id="lessonDesc"></p>
+  <div class="notice" id="lessonTask"></div>
+  <div class="field" style="margin-top:14px"><label>پاسخ یا نتیجه تمرینت را بنویس</label><textarea id="lessonAnswer" placeholder="تمرین خود را اینجا ثبت کن..."></textarea></div>
+  <button class="btn green" onclick="completeLesson()">ثبت تمرین و تکمیل درس</button>
+ </div>
+</section>
+
+<section id="studio" class="panel">
+ <div class="card">
+  <h3>استودیوی تولید محتوا</h3>
+  <p class="muted">ابزارهای آفلاین برای ساخت پیش‌نویس و برنامه اولیه. خروجی‌ها الگو محور هستند و تحقیق یا هوش مصنوعی واقعی انجام نمی‌دهند.</p>
+  <div class="field"><label>موضوع محتوا</label><input id="contentTopic" placeholder="موضوع ویدئوی خود را بنویس"></div>
+  <div class="field"><label>نوع خروجی</label><select id="contentType"><option value="script">طرح سناریوی ویدئو</option><option value="short">سناریوی شورتز</option><option value="titles">عنوان ویدئو</option><option value="description">توضیحات ویدئو</option><option value="ideas">ایده‌های محتوا</option></select></div>
+  <div class="field"><label>مخاطب هدف</label><input id="audience" placeholder="مثلاً علاقه‌مندان تاریخ"></div>
+  <div class="field"><label>لحن</label><select id="tone"><option>جذاب و داستانی</option><option>آموزشی و ساده</option><option>رسمی و مستند</option><option>صمیمی و سرگرم‌کننده</option></select></div>
+  <button class="btn" onclick="generateContent()">ساخت پیش‌نویس</button>
+ </div>
+ <div class="card"><h3>خروجی</h3><div id="contentOutput" class="output">هنوز خروجی ساخته نشده است.</div><div class="actions"><button class="btn secondary" onclick="copyOutput()">کپی متن</button><button class="btn secondary" onclick="downloadOutput()">دانلود TXT</button></div></div>
+</section>
+
+<section id="settings" class="panel">
+ <div class="card">
+  <h3>مدیریت اطلاعات</h3>
+  <p class="muted">از اطلاعات خود نسخه پشتیبان تهیه کن یا آن را بازیابی کن.</p>
+  <div class="actions">
+   <button class="btn secondary" onclick="backup()">دریافت پشتیبان JSON</button>
+   <button class="btn secondary" onclick="document.getElementById('restoreFile').click()">بازیابی پشتیبان</button>
+   <input type="file" id="restoreFile" accept=".json,application/json" hidden onchange="restoreBackup(event)">
+  </div>
+ </div>
+ <div class="card">
+  <h3>حذف اطلاعات</h3>
+  <p class="muted">این کار پروفایل، نقشه راه و پیشرفت ذخیره‌شده را از این مرورگر پاک می‌کند.</p>
+  <button class="btn" style="background:#8c2635" onclick="resetAll()">حذف همه اطلاعات</button>
+ </div>
+ <div class="notice">این نسخه ورود کاربری یا همگام‌سازی ابری ندارد. اطلاعات فقط روی همین مرورگر ذخیره می‌شوند. پاک شدن داده‌های مرورگر ممکن است باعث از دست رفتن اطلاعات شود.</div>
+</section>
+
+<footer>CREATOR AI · BUILD YOUR CREATOR FUTURE · OFFLINE FIRST</footer>
+</div>
+
+<nav class="bottom">
+ <button class="active" data-tab="home" onclick="showTab('home')">⌂ خانه</button>
+ <button data-tab="profile" onclick="showTab('profile')">▤ پروفایل</button>
+ <button data-tab="roadmap" onclick="showTab('roadmap')">◎ مسیر من</button>
+ <button data-tab="academy" onclick="showTab('academy')">▣ آکادمی</button>
+ <button data-tab="studio" onclick="showTab('studio')">✎ استودیو</button>
+</nav>
+<div class="toast" id="toast"></div>
+
+<script>
+const KEY='creator_ai_offline_v1';
+const $=id=>document.getElementById(id);
+let state={profile:null,roadmap:[],completed:[],answers:{},lastOutput:''};
+
+const lessons=[
+ {id:'start',title:'شناخت یوتیوب و ساخت مسیر کانال',desc:'با ساختار یوتیوب، انواع کانال و هدف‌گذاری آشنا شو. مخاطب مشخص، موضوع روشن و وعده محتوایی کانال را تعریف کن.',task:'تمرین: در سه جمله توضیح بده کانالت درباره چیست، برای چه کسی محتوا می‌سازد و چرا مخاطب باید آن را دنبال کند.',tags:['شروع','همه']},
+ {id:'audience',title:'شناخت مخاطب و نیازهای او',desc:'مخاطب را بر اساس علاقه، مسئله، سطح دانش و نیازهایش بشناس. یک مخاطب فرضی دقیق تعریف کن.',task:'تمرین: سه سؤال یا مسئله مهم مخاطب کانالت را بنویس.',tags:['مخاطب','رشد']},
+ {id:'research',title:'تحقیق، منبع‌یابی و راستی‌آزمایی',desc:'منابع اولیه و ثانویه را بشناس، ادعاها را از واقعیت جدا کن و برای اطلاعات مهم چند منبع مستقل پیدا کن.',task:'تمرین: برای یک موضوع ویدئو سه منبع معتبر پیدا کن و ادعاهای مهم را با آن‌ها مقایسه کن.',tags:['مستند','خبری','آموزشی']},
+ {id:'idea',title:'ایده‌یابی و انتخاب موضوع جذاب',desc:'ایده را با نیاز مخاطب، تازگی، امکان تولید و تناسب با هویت کانال ارزیابی کن.',task:'تمرین: پنج ایده بنویس و برای هرکدام دلیل جذابیت آن برای مخاطب را توضیح بده.',tags:['ایده','همه']},
+ {id:'story',title:'داستان‌پردازی و ساختار روایت',desc:'از شروع جذاب، ایجاد سؤال، پیشرفت منطقی، مثال و پایان‌بندی استفاده کن تا مخاطب دلیل ادامه تماشا داشته باشد.',task:'تمرین: یک موضوع را در قالب شروع، مسئله، سه بخش اصلی و پایان‌بندی بنویس.',tags:['مستند','انیمیشن','خبری','آموزشی']},
+ {id:'script',title:'سناریونویسی حرفه‌ای',desc:'سناریو را متناسب با زمان، مخاطب، قالب و امکانات تولید بنویس. هر بخش باید هدف مشخصی داشته باشد.',task:'تمرین: سناریوی یک ویدئوی یک دقیقه‌ای با قلاب آغازین و پایان روشن بنویس.',tags:['سناریو','همه']},
+ {id:'voice',title:'نریشن و صداگذاری',desc:'وضوح صدا، سرعت مناسب، مکث، لحن و هماهنگی صدا با تصویر را تمرین کن.',task:'تمرین: یک پاراگراف ۳۰ ثانیه‌ای بنویس و با صدای خودت یا ابزار در دسترس ضبط و بررسی کن.',tags:['نریشن','مستند','بدون چهره']},
+ {id:'shoot',title:'تصویربرداری و ترکیب‌بندی',desc:'کادر، نور، حرکت دوربین و تنوع نماها را متناسب با نوع محتوا انتخاب کن.',task:'تمرین: برای یک موضوع سه نمای متفاوت و دلیل استفاده از هر نما را طراحی کن.',tags:['فیلم‌برداری','ولاگ']},
+ {id:'edit',title:'تدوین و ریتم ویدئو',desc:'برش‌های هدفمند، ریتم، حذف مکث‌های غیرضروری، هماهنگی صدا و تصویر و خوانایی متن را تمرین کن.',task:'تمرین: یک ویدئوی کوتاه بساز و بخش‌های اضافی آن را حذف کن. نتیجه را بررسی کن.',tags:['تدوین','همه']},
+ {id:'thumbnail',title:'طراحی تامنیل و عنوان',desc:'تامنیل باید در اندازه کوچک خوانا، دارای نقطه تمرکز و مرتبط با محتوای واقعی ویدئو باشد.',task:'تمرین: برای یک ویدئو سه عنوان و دو ایده تامنیل طراحی کن.',tags:['طراحی','همه']},
+ {id:'shorts',title:'ساخت ویدئوهای کوتاه',desc:'در چند ثانیه اول توجه مخاطب را جلب کن، یک پیام متمرکز ارائه بده و پایان مؤثر بساز.',task:'تمرین: یک سناریوی ۳۰ ثانیه‌ای با یک ایده اصلی بنویس.',tags:['شورتز','همه']},
+ {id:'analytics',title:'آشنایی با آمار و تحلیل عملکرد',desc:'معیارهایی مانند نمایش، نرخ کلیک، مدت تماشا و حفظ مخاطب را در کنار هدف و نوع ویدئو تفسیر کن.',task:'تمرین: مشخص کن برای ارزیابی یک ویدئو چه سه شاخصی را بررسی می‌کنی و چرا.',tags:['تحلیل','رشد']},
+ {id:'copyright',title:'قوانین، کپی‌رایت و حقوق محتوا',desc:'تفاوت اجازه استفاده، مالکیت اثر، مجوز و استفاده منصفانه را بشناس. برای موسیقی، تصویر و ویدئو منبع و مجوز را بررسی کن.',task:'تمرین: برای سه دارایی موردنیاز ویدئویت، منبع و وضعیت مجوز استفاده را ثبت کن.',tags:['قانون','همه']},
+ {id:'business',title:'مدیریت و درآمدزایی کانال',desc:'مدل‌های درآمدی مانند تبلیغات واجد شرایط، اسپانسر، خدمات و محصولات را بشناس. شرایط و محدودیت‌های هر روش را جداگانه بررسی کن.',task:'تمرین: سه راه درآمدی متناسب با موضوع کانالت بنویس و مزایا و محدودیت هرکدام را مشخص کن.',tags:['درآمد','همه']}
+];
+
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){toast('ذخیره‌سازی انجام نشد؛ فضای مرورگر را بررسی کن.');}}
+function load(){try{const v=JSON.parse(localStorage.getItem(KEY)||'null');if(v&&typeof v==='object')state={...state,...v};}catch(e){state={profile:null,roadmap:[],completed:[],answers:{},lastOutput:''};}}
+function toast(msg){const t=$('toast');t.textContent=msg;t.style.display='block';clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.style.display='none',2600);}
+function showTab(id){document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x.dataset.tab===id));window.scrollTo({top:0,behavior:'smooth'});}
+function getProfile(){return Object.fromEntries(['channel','topic','language','level','goal','face','voice','editing','editLevel','budget','time','design','ai','needs'].map(k=>[k,$(k).value]));}
+function fillForm(p){if(!p)return;Object.keys(p).forEach(k=>{if($(k))$(k).value=p[k];});}
+$('profileForm').addEventListener('submit',e=>{e.preventDefault();state.profile=getProfile();state.roadmap=buildRoadmap(state.profile);save();render();toast('پروفایل ذخیره و نقشه راه ساخته شد.');showTab('roadmap');});
+
+function buildRoadmap(p){
+ let chosen=['start','audience','idea','script','thumbnail','analytics','copyright','business'];
+ if(p.topic==='مستند و تاریخی'||p.topic==='خبری')chosen.splice(2,0,'research');
+ if(p.voice==='صدای هوش مصنوعی'||p.voice==='صدای خودم')chosen.push('voice');
+ if(p.face!=='با نمایش چهره')chosen.push('story');
+ if(p.editing==='موبایل'||p.editing==='هر دو'||p.editing==='کامپیوتر')chosen.push('edit');
+ if(p.topic==='انیمیشن')chosen.push('story');
+ if(p.topic==='ولاگ')chosen.push('shoot');
+ if(p.editLevel==='تازه‌کار')chosen.splice(3,0,'edit');
+ if(p.design==='مبتدی')chosen.push('thumbnail');
+ if(Number(p.time)<60)chosen=chosen.slice(0,8);
+ if(p.level==='پیشرفته')chosen=chosen.filter(x=>!['start','audience'].includes(x));
+ chosen=[...new Set(chosen)];
+ return chosen.map(id=>lessons.find(x=>x.id===id)).filter(Boolean).map(x=>x.id);
+}
+function render(){
+ const p=state.profile,road=state.roadmap||[],done=state.completed||[];
+ $('statLessons').textContent=done.length.toLocaleString('fa-IR');
+ $('statTotal').textContent=road.length.toLocaleString('fa-IR');
+ const pct=road.length?Math.round(done.filter(x=>road.includes(x)).length/road.length*100):0;
+ $('statPercent').textContent=pct.toLocaleString('fa-IR')+'٪';
+ $('homeProgress').style.width=pct+'%';$('roadProgress').style.width=pct+'%';
+ $('welcome').textContent=p?'خوش آمدی '+p.channel+'؛ مسیر تو برای کانال '+p.topic+' آماده است.':'برای دریافت مسیر آموزشی اختصاصی، ابتدا پروفایل کانالت را تکمیل کن.';
+ $('roadIntro').textContent=p?'مسیر پیشنهادی برای کانال '+p.channel+' با موضوع '+p.topic+' و سطح '+p.level+'. این مسیر با تکمیل تمرین‌ها قابل بازبینی است.':'ابتدا پروفایل خود را تکمیل کن.';
+ $('roadList').innerHTML=road.length?road.map((id,i)=>lessonCard(id,i)).join(''):'<div class="empty">هنوز نقشه راهی ساخته نشده است.</div>';
+ $('academyList').innerHTML=road.length?road.map((id,i)=>lessonCard(id,i,true)).join(''):'<div class="empty">ابتدا پروفایل خود را بساز.</div>';
+}
+function lessonCard(id,i,academy=false){
+ const l=lessons.find(x=>x.id===id);if(!l)return '';
+ const done=state.completed.includes(id);
+ return `<div class="card lesson ${done?'done':''}"><div class="lessonNo">${done?'✓':i+1}</div><div style="flex:1"><h4>${escapeHTML(l.title)}</h4><p>${escapeHTML(l.desc)}</p><span class="tag">${done?'تکمیل شده':'درس پیشنهادی'}</span>${academy?`<div class="actions"><button class="btn secondary" onclick="openLesson('${id}')">مشاهده درس و تمرین</button></div>`:''}</div></div>`;
+}
+function escapeHTML(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function openLesson(id){const l=lessons.find(x=>x.id===id);if(!l)return;$('lessonTitle').textContent=l.title;$('lessonDesc').textContent=l.desc;$('lessonTask').textContent=l.task;$('lessonAnswer').value=state.answers[id]||'';$('lessonDetail').style.display='block';$('lessonDetail').dataset.id=id;$('lessonDetail').scrollIntoView({behavior:'smooth'});}
+function completeLesson(){const id=$('lessonDetail').dataset.id;if(!id)return;const answer=$('lessonAnswer').value.trim();if(answer.length<5){toast('ابتدا نتیجه تمرینت را بنویس.');return;}state.answers[id]=answer;if(!state.completed.includes(id))state.completed.push(id);save();render();toast('تمرین ذخیره شد و درس تکمیل شد.');$('lessonDetail').style.display='none';}
+function generateContent(){
+ const topic=$('contentTopic').value.trim(),aud=$('audience').value.trim()||'مخاطب هدف',tone=$('tone').value,type=$('contentType').value;
+ if(topic.length<3){toast('لطفاً موضوع را دقیق‌تر بنویس.');return;}
+ let out='';
+ if(type==='script')out=`عنوان موقت: ${topic}\n\nقلاب آغازین:\nیک سؤال یا واقعیت جالب درباره ${topic} مطرح کن تا مخاطب دلیل ادامه تماشا داشته باشد.\n\nمقدمه:\nموضوع ${topic} را کوتاه معرفی کن و توضیح بده چرا برای ${aud} اهمیت دارد.\n\nبخش اول: زمینه و اطلاعات پایه\nنکات اصلی و اطلاعات قابل بررسی را با مثال توضیح بده.\n\nبخش دوم: نکته جذاب یا مسئله اصلی\nمهم‌ترین بخش موضوع را با روایت روشن و مثال بیان کن.\n\nبخش سوم: جمع‌بندی و نتیجه\nنکات کلیدی را خلاصه کن و نتیجه را بدون اغراق ارائه بده.\n\nپایان:\nاز مخاطب بخواه دیدگاه خود را مطرح کند.\n\nلحن پیشنهادی: ${tone}\n\nیادآوری: اطلاعات واقعی و منابع را پیش از انتشار جداگانه بررسی کن.`;
+ if(type==='short')out=`سناریوی پیشنهادی شورتز درباره ${topic}\n\n۰ تا ۳ ثانیه: با یک سؤال یا تصویر غیرمنتظره شروع کن.\n۳ تا ۱۰ ثانیه: مسئله را سریع معرفی کن.\n۱۰ تا ۲۵ ثانیه: یک نکته اصلی و مثال روشن ارائه بده.\n۲۵ تا ۳۵ ثانیه: نتیجه یا غافلگیری را بیان کن.\nپایان: یک دعوت کوتاه به تعامل.\n\nمخاطب: ${aud}\nلحن: ${tone}`;
+ if(type==='titles')out=`پیشنهاد عنوان برای موضوع ${topic}\n\n۱. چیزی که باید درباره ${topic} بدانید\n۲. حقیقت جالبی درباره ${topic} که کمتر شنیده‌اید\n۳. چرا ${topic} اهمیت دارد؟\n۴. راهنمای ساده و کامل ${topic}\n۵. پشت پرده ${topic}: نکات مهم و ناگفته\n\nاین عنوان‌ها پیش‌نویس‌اند؛ عنوان نهایی باید با محتوای واقعی ویدئو هماهنگ باشد.`;
+ if(type==='description')out=`در این ویدئو به موضوع ${topic} می‌پردازیم.\n\nاگر به ${topic} علاقه دارید، این ویدئو برای شما آماده شده است.\n\nدر این ویدئو:\n- معرفی موضوع\n- بررسی نکات اصلی\n- مثال‌ها و جمع‌بندی\n\nنظر شما درباره ${topic} چیست؟ دیدگاه خود را بنویسید.\n\n#${topic.replace(/\s+/g,'_')} #یوتیوب #آموزش`;
+ if(type==='ideas')out=`ایده‌های اولیه درباره ${topic}\n\n۱. معرفی کامل و ساده ${topic}\n۲. پنج نکته مهم درباره ${topic}\n۳. اشتباهات رایج در ${topic}\n۴. تاریخچه و سیر تحول ${topic}\n۵. مقایسه دو دیدگاه درباره ${topic}\n۶. پرسش‌های متداول مخاطبان درباره ${topic}\n۷. داستان یا نمونه واقعی مرتبط با ${topic}\n\nایده‌ها را با نیاز مخاطب ${aud} و امکانات تولید خودت ارزیابی کن.`;
+ state.lastOutput=out;$('contentOutput').textContent=out;save();toast('پیش‌نویس ساخته شد. این خروجی قالب‌محور است.');
+}
+async function copyOutput(){if(!state.lastOutput){toast('ابتدا خروجی بساز.');return;}try{await navigator.clipboard.writeText(state.lastOutput);toast('متن کپی شد.');}catch(e){toast('امکان کپی خودکار نیست؛ متن را انتخاب و کپی کن.');}}
+function downloadOutput(){if(!state.lastOutput){toast('ابتدا خروجی بساز.');return;}const blob=new Blob([state.lastOutput],{type:'text/plain;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='creator-ai-output.txt';a.click();URL.revokeObjectURL(url);}
+function backup(){const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='creator-ai-backup.json';a.click();URL.revokeObjectURL(url);toast('فایل پشتیبان آماده شد.');}
+function restoreBackup(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const v=JSON.parse(r.result);if(!v||typeof v!=='object'||!('profile'in v))throw Error();state={...state,...v};save();render();fillForm(state.profile);toast('پشتیبان بازیابی شد.');}catch(err){toast('فایل پشتیبان معتبر نیست.');}};r.readAsText(f);e.target.value='';}
+function resetAll(){if(!confirm('تمام اطلاعات این برنامه از این مرورگر پاک شود؟'))return;localStorage.removeItem(KEY);state={profile:null,roadmap:[],completed:[],answers:{},lastOutput:''};render();fillForm(null);toast('اطلاعات پاک شد.');}
+load();fillForm(state.profile);render();
+</script>
+</body>
+</html>
